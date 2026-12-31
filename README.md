@@ -1,29 +1,35 @@
-# QuickLeez — Flutter Rental Onboarding Prototype
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="QuickLeez — Archived Mobile Prototype" width="100%" />
+</p>
 
-**Type:** Mobile UI Prototype · Flutter / Dart
+<p align="center">
+  <strong>Early Flutter Onboarding &amp; Auth Prototype</strong><br />
+  <sub>For the complete rental marketplace &amp; Express/MongoDB API, visit <a href="https://github.com/SnvvSuchandraEtti/leez"><strong>SnvvSuchandraEtti/leez</strong></a>.</sub>
+</p>
 
-QuickLeez is an early Flutter prototype exploring onboarding, authentication flows (`splash`, `onboarding`, `login`, `signup`, `reset`, `terms`), and home view scaffolding for the **Leez** peer-to-peer rental concept.
+---
 
-For the full team-built rental marketplace with an Express + MongoDB REST API, see **[`SnvvSuchandraEtti/leez`](https://github.com/SnvvSuchandraEtti/leez)**.
+## What It Is
 
-## Included Screens (`lib/`)
+**QuickLeez** is an early Flutter prototype exploring launch splash, onboarding slides, sign-in/sign-up/reset auth flows, and an initial home scaffold for the **Leez** peer-to-peer rental concept.
 
-```text
-quickleez/
-├── lib/
-│   ├── main.dart
-│   ├── auth/
-│   │   ├── splash.dart          # Launch splash screen
-│   │   ├── onboarding.dart      # Multi-slide intro flow
-│   │   ├── login.dart           # Sign-in UI (demo prototype)
-│   │   ├── signup.dart          # Registration UI (demo prototype)
-│   │   ├── reset.dart           # Password reset UI
-│   │   ├── terms.dart           # Terms screen
-│   │   └── models/              # bloc.dart, events.dart, state.dart, login_provider.dart
-│   └── views/
-│       └── MyHomePage.dart      # Initial marketplace home scaffold
-├── assets/logo/                 # Brand marks (quickleez.png, quickleez_1.png, ql.png)
-└── pubspec.yaml                 # Flutter dependencies (Firebase, Lottie, Shimmer, Iconsax, etc.)
+## Brand Marks (Repo Assets)
+
+| QuickLeez Primary | Alternate Mark | Compact QL Mark |
+| :---: | :---: | :---: |
+| <img src="assets/logo/quickleez.png" alt="QuickLeez logo" width="120" /> | <img src="assets/logo/quickleez_1.png" alt="QuickLeez alternate logo" width="120" /> | <img src="assets/logo/ql.png" alt="QL mark" width="84" /> |
+
+## What It Has &amp; Does
+
+- **Auth &amp; Onboarding Flows (`lib/auth/`):** `splash.dart`, `onboarding.dart`, `login.dart`, `signup.dart`, `reset.dart`, and `terms.dart`.
+- **State Scaffolding (`lib/auth/models/`):** `bloc.dart`, `events.dart`, `state.dart`, and `login_provider.dart`.
+- **Marketplace Home Draft (`lib/views/MyHomePage.dart`).**
+
+```mermaid
+flowchart LR
+    Splash["splash.dart"] --> Onboard["onboarding.dart"]
+    Onboard --> Auth["login.dart / signup.dart\n/ reset.dart"]
+    Auth --> Home["MyHomePage.dart"]
 ```
 
 ## Run Locally
@@ -33,4 +39,4 @@ flutter pub get
 flutter run
 ```
 
-> **Note:** Auth flows rely on Firebase packages declared in `pubspec.yaml`; supply your own local `firebase_options.dart` if testing live sign-in. Original repository state is tagged `original-before-upgrade`.
+> **Note:** Auth flows reference Firebase packages in `pubspec.yaml`; supply your own local `firebase_options.dart` if testing live sign-in. Original repository state is tagged `original-before-upgrade`.
